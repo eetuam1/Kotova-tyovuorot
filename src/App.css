@@ -1,0 +1,675 @@
+.app {
+  display: flex;
+  min-height: 100vh;
+}
+
+.sidebar {
+  width: 240px;
+  background: #1A1D38;
+  color: white;
+  padding: 28px 18px;
+  display: flex;
+  flex-direction: column;
+}
+
+.logo {
+  margin-bottom: 45px;
+}
+
+.logo h2 {
+  margin: 0;
+  font-size: 25px;
+}
+
+.logo p {
+  color: #b9c4ce;
+  font-size: 13px;
+}
+
+.sidebar nav {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sidebar nav button {
+  background: transparent;
+  border: none;
+  color: #d5dde5;
+  text-align: left;
+  padding: 13px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 15px;
+}
+
+.sidebar nav button:hover,
+.sidebar nav button.active {
+  background: #30365A;
+  color: white;
+}
+
+.sidebar-footer {
+  margin-top: auto;
+  color: #aab8c4;
+  font-size: 12px;
+}
+
+.main-content {
+  flex: 1;
+  padding: 30px 40px;
+  min-width: 0;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 35px;
+}
+
+.topbar h1 {
+  margin: 0;
+  font-size: 27px;
+}
+
+.topbar p {
+  color: #777f89;
+  margin-top: 7px;
+}
+
+.user-info {
+  background: white;
+  padding: 12px 18px;
+  border-radius: 7px;
+  font-size: 14px;
+}
+
+.welcome {
+  margin-bottom: 25px;
+}
+
+.welcome h2 {
+  margin-bottom: 7px;
+}
+
+.welcome p {
+  color: #777f89;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+  margin-bottom: 25px;
+}
+
+.stat-card {
+  background: white;
+  padding: 22px;
+  border-radius: 9px;
+  border: 1px solid #e5e8ec;
+}
+
+.stat-card p {
+  color: #737c87;
+  font-size: 14px;
+  margin: 0;
+}
+
+.stat-card h2 {
+  font-size: 30px;
+  margin: 14px 0 0;
+}
+
+.warning-card h2 {
+  color: #c66a32;
+}
+
+.content-card {
+  background: white;
+  padding: 24px;
+  border-radius: 9px;
+  border: 1px solid #e5e8ec;
+  margin-bottom: 25px;
+}
+
+.content-card h2 {
+  font-size: 19px;
+  margin-top: 0;
+  margin-bottom: 20px;
+}
+
+.table-container {
+  width: 100%;
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+th {
+  color: #78818c;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+th,
+td {
+  padding: 15px 12px;
+  border-bottom: 1px solid #edf0f2;
+  font-size: 14px;
+}
+
+.status {
+  display: inline-block;
+  padding: 6px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+}
+
+.status.planned {
+  background: #e7efff;
+  color: #315da8;
+}
+
+.status.completed {
+  background: #e3f4e9;
+  color: #267443;
+}
+
+.status.exception {
+  background: #fff0e5;
+  color: #b85c20;
+}
+
+.employee-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+}
+
+.employee-card {
+  padding: 17px;
+  border: 1px solid #e5e8ec;
+  border-radius: 7px;
+}
+
+.employee-card h3 {
+  margin: 0 0 7px;
+  font-size: 15px;
+}
+
+.employee-card p {
+  color: #777f89;
+  font-size: 13px;
+  margin: 5px 0;
+}
+
+@media (max-width: 900px) {
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .main-content {
+    padding: 25px;
+  }
+}
+
+@media (max-width: 600px) {
+  .app {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+  }
+
+  .sidebar nav {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .main-content {
+    padding: 18px;
+  }
+
+  .stats-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .employee-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.employee-user {
+  margin-bottom: 30px;
+  padding: 14px;
+  background: #252A49;
+  border-radius: 7px;
+}
+
+.employee-user p {
+  margin: 0 0 7px;
+  font-size: 12px;
+  color: #b9c4ce;
+}
+
+.employee-user strong {
+  font-size: 14px;
+}
+
+.logout-button {
+  margin-top: 20px;
+  padding: 11px;
+  border: 1px solid #617487;
+  border-radius: 6px;
+  background: transparent;
+  color: white;
+  cursor: pointer;
+}
+
+.logout-button:hover {
+  background: #30365A;
+}
+
+.login-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f4f5f7;
+  padding: 20px;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 400px;
+  padding: 35px;
+  background: white;
+  border-radius: 10px;
+  border: 1px solid #e5e8ec;
+}
+
+.login-card h1 {
+  margin: 0 0 8px;
+  color: #1A1D38;
+}
+
+.login-card > p {
+  color: #777f89;
+  margin-bottom: 25px;
+}
+
+.login-card label {
+  display: block;
+  margin-bottom: 7px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.login-card input {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 18px;
+  border: 1px solid #d9dee4;
+  border-radius: 6px;
+  font-size: 15px;
+}
+
+.login-card button {
+  width: 100%;
+  padding: 13px;
+  border: none;
+  border-radius: 6px;
+  background: #1A1D38;
+  color: white;
+  cursor: pointer;
+}
+
+.login-card button:hover {
+  background: #30365A;
+}
+
+.login-error {
+  color: #bd3838;
+  font-size: 13px;
+}
+
+.demo-credentials {
+  margin-top: 25px;
+  padding: 15px;
+  background: #f4f5f7;
+  border-radius: 6px;
+  font-size: 12px;
+}
+
+.demo-credentials p {
+  margin: 5px 0;
+}
+
+.success-message {
+  padding: 13px 16px;
+  margin-bottom: 20px;
+  background: #e3f4e9;
+  color: #267443;
+  border-radius: 6px;
+}
+
+.action-button {
+  padding: 9px 13px;
+  border: none;
+  border-radius: 5px;
+  background: #414875;
+  color: white;
+  cursor: pointer;
+}
+
+.action-button:hover {
+  background: #30365A;
+}
+
+.secondary-button {
+  padding: 9px 13px;
+  border: 1px solid #d9dee4;
+  border-radius: 5px;
+  background: white;
+  cursor: pointer;
+}
+
+.exception-form textarea {
+  width: 100%;
+  min-height: 110px;
+  padding: 12px;
+  margin-top: 8px;
+  border: 1px solid #d9dee4;
+  border-radius: 6px;
+  font-family: inherit;
+  resize: vertical;
+}
+
+.exception-form label {
+  display: block;
+  margin-top: 20px;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.form-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.exception-item {
+  padding: 15px 0;
+  border-bottom: 1px solid #edf0f2;
+}
+
+.exception-item p {
+  margin: 8px 0;
+  color: #737c87;
+}
+
+.status.pending {
+  background: #fff0e5;
+  color: #b85c20;
+}
+
+/* Poikkeamailmoituksen popup-ikkuna */
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(20, 30, 40, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 1000;
+}
+
+.modal-card {
+  width: 100%;
+  max-width: 500px;
+  background: white;
+  padding: 28px;
+  border-radius: 10px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+  animation: modal-appear 0.2s ease-out;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.modal-header h2 {
+  margin: 0;
+  font-size: 20px;
+}
+
+.modal-close {
+  border: none;
+  background: transparent;
+  font-size: 28px;
+  color: #777;
+  cursor: pointer;
+}
+
+.modal-close:hover {
+  color: #1A1D38;
+}
+
+.modal-description {
+  color: #737c87;
+  margin-bottom: 20px;
+}
+
+.modal-card textarea {
+  width: 100%;
+  min-height: 120px;
+  padding: 12px;
+  margin-top: 8px;
+  border: 1px solid #d9dee4;
+  border-radius: 6px;
+  font-family: inherit;
+  resize: vertical;
+}
+
+.modal-card label {
+  display: block;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+@keyframes modal-appear {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.modal-card input[type="time"] {
+  display: block;
+  width: 100%;
+  padding: 10px;
+  margin-top: 8px;
+  margin-bottom: 18px;
+  border: 1px solid #d9dee4;
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 15px;
+}
+
+.break-option {
+  margin: 15px 0 20px;
+}
+
+.break-option label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.break-option input[type="checkbox"] {
+  width: 17px;
+  height: 17px;
+}
+
+.logo {
+  margin-bottom: 45px;
+}
+
+.kotova-logo {
+  display: block;
+  width: 64px;
+  height: 64px;
+  object-fit: contain;
+  margin-bottom: 15px;
+}
+
+.logo h2 {
+  margin: 0;
+  font-size: 25px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.logo p {
+  color: #b9c4ce;
+  font-size: 13px;
+  margin-top: 7px;
+}
+
+.login-card {
+  text-align: center;
+  padding: 40px 35px;
+}
+
+.login-logo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+.login-logo-image {
+  width: 90px;
+  height: 90px;
+  object-fit: contain;
+  margin-bottom: 12px;
+}
+
+.login-logo h1 {
+  margin: 0;
+  color: #1A1D38;
+  font-size: 30px;
+  letter-spacing: 1px;
+}
+
+.login-logo span {
+  margin-top: 5px;
+  color: #78818c;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 2px;
+}
+
+.login-card > p {
+  margin-bottom: 25px;
+}
+.login-card label,
+.login-card input {
+  text-align: left;
+}
+
+.login-card button {
+  margin-top: 5px;
+}
+
+.kotova-logo {
+  display: block;
+  width: 64px;
+  height: 64px;
+  object-fit: contain;
+  padding: 6px;
+  background: white;
+  border-radius: 12px;
+  margin-bottom: 15px;
+}
+
+:root {
+  --kotova-primary: #1A1D38;
+  --kotova-secondary: #30365A;
+  --kotova-accent: #414875;
+  --kotova-light: #F4F5F8;
+  --kotova-border: #E3E5EC;
+}
+
+
+.login-page {
+  background: var(--kotova-light);
+}
+
+
+.sidebar {
+  background: var(--kotova-primary);
+}
+
+.sidebar nav button:hover,
+.sidebar nav button.active {
+  background: var(--kotova-secondary);
+}
+
+.login-card {
+  border: 1px solid var(--kotova-border);
+  border-radius: 14px;
+  box-shadow: 0 12px 35px rgba(26, 29, 56, 0.08);
+}
+
+.login-card button,
+.action-button {
+  background: var(--kotova-accent);
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.login-card button:hover,
+.action-button:hover {
+  background: var(--kotova-secondary);
+  transform: translateY(-1px);
+}
+
+.content-card,
+.stat-card {
+  border-radius: 12px;
+  border-color: var(--kotova-border);
+  box-shadow: 0 3px 12px rgba(26, 29, 56, 0.03);
+}
+
+
+.employee-user {
+  background: #252A49;
+}
+
+
+.logout-button {
+  border-color: #596080;
+}
+
+.logout-button:hover {
+  background: var(--kotova-secondary);
+}
