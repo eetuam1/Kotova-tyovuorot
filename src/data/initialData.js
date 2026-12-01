@@ -1,3 +1,16 @@
+/**
+ * Sovelluksen alkutiedot.
+ * Sisältää demossa käytettävät käyttäjät, työntekijät,
+ * työvuorot ja poikkeamat.
+ *
+ * Kaikki tiedot ovat kuvitteellisia esimerkkitietoja.
+ * Niitä käytetään, kun sovelluksessa ei ole vielä selaimeen
+ * tallennettuja tietoja.
+ */
+
+// Demokäyttäjät ja heidän kirjautumistietonsa.
+// Käyttäjärooli määrittää, näkeekö käyttäjä työntekijän vai esihenkilön näkymän.
+
 export const initialUsers = [
   {
     id: 1,
@@ -32,6 +45,9 @@ export const initialUsers = [
     employeeId: 5,
   },
 ];
+
+// Demon työntekijätiedot.
+// Työntekijän id yhdistää käyttäjän hänelle kuuluviin työvuoroihin.
 
 export const initialEmployees = [
   {
@@ -71,6 +87,10 @@ export const initialEmployees = [
     phone: "040 678 9012",
   },
 ];
+
+// Esimerkkityövuorot eri työkohteissa.
+// employeeId kertoo, kenelle vuoro on varattu.
+// Arvo null tarkoittaa, että työvuoro on vapaana varattavaksi.
 
 export const initialShifts = [
   {
@@ -119,6 +139,7 @@ export const initialShifts = [
     status: "planned",
   },
 
+   // Vapaat työvuorot, jotka työntekijät voivat varata itselleen.
   {
     id: 7,
     employeeId: null,
@@ -148,4 +169,6 @@ export const initialShifts = [
   },
 ];
 
+// Aluksi poikkeamailmoituksia ei ole.
+// Työntekijöiden tekemät ilmoitukset lisätään tähän listaan sovelluksen käytön aikana.
 export const initialExceptions = [];

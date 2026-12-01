@@ -1,9 +1,18 @@
+/**
+ * Tiedon tallennukseen ja lataamiseen liittyvät funktiot.
+ * Sovellus käyttää selaimen localStorage-muistia tietojen säilyttämiseen.
+ * Jos tallennettuja tietoja ei löydy, käytetään initialData-tiedoston esimerkkitietoja.
+ */
+
 import {
   initialUsers,
   initialEmployees,
   initialShifts,
   initialExceptions,
 } from "../data/initialData";
+
+// Ladataan sovelluksen tiedot selaimen muistista.
+// Jos tietoja ei vielä ole tallennettu, käytetään oletuksena alkutietoja.
 
 export function loadData() {
   return {
@@ -24,6 +33,9 @@ export function loadData() {
     ) || initialExceptions,
   };
 }
+
+// Tallennetaan sovelluksen nykyiset tiedot selaimen localStorage-muistiin.
+// Näin tehdyt muutokset säilyvät myös sivun päivittämisen jälkeen.
 
 export function saveData(data) {
   localStorage.setItem("users", JSON.stringify(data.users));

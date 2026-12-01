@@ -1,24 +1,35 @@
+/**
+ * Kirjautumisnäkymä.
+ * Käyttäjä syöttää tunnuksensa, joiden perusteella sovellus
+ * tarkistaa käyttäjän ja ohjaa hänet oikeaan näkymään.
+ */
+
 import { useState } from "react";
 
 function Login({ users, onLogin }) {
+  // Tallennetaan käyttäjän syöttämät kirjautumistiedot ja mahdollinen virheilmoitus.
     const [username, setUsername] = useState("");
     const [password, setPassword] = useState("");
     const [error, setError] = useState("");
 
+  // Käsitellään kirjautuminen ja tarkistetaan tunnusten oikeellisuus.
   function handleSubmit(event) {
     event.preventDefault();
 
+    // Etsitään käyttäjä, jonka käyttäjätunnus ja salasana täsmäävät syötettyihin tietoihin.
     const user = users.find(
       (user) =>
         user.username === username &&
         user.password === password
     );
 
+    // Näytetään virheilmoitus, jos kirjautumistietoja ei löydy.
     if (!user) {
       setError("Virheellinen käyttäjätunnus tai salasana.");
       return;
     }
 
+    // Välitetään kirjautunut käyttäjä sovelluksen pääkomponentille.
     onLogin(user);
   }
 
@@ -55,6 +66,7 @@ function Login({ users, onLogin }) {
           required
         />
 
+        {/* Näytetään virheilmoitus, jos kirjautumistiedot ovat väärin. */}
         {error && <p className="login-error">{error}</p>}
 
         <button type="submit">Kirjaudu sisään</button>

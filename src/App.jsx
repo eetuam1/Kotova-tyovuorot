@@ -1,3 +1,10 @@
+/**
+ * Sovelluksen pääkomponentti.
+ * Hallitsee kirjautumista, työvuoroja ja poikkeamia sekä näyttää
+ * työntekijän ja esihenkilön näkymät.
+ * Tiedot tallennetaan selaimen localStorage-muistiin.
+ */
+
 import { useState, useEffect } from "react";
 import { loadData, saveData } from "./utils/storage";
 import Login from "./components/Login";
@@ -9,6 +16,8 @@ function App() {
   const [activePage, setActivePage] = useState("dashboard");
 
   const { employees, shifts, exceptions } = data;
+
+// Tallennetaan tiedot selaimen muistiin aina, kun sovelluksen data muuttuu.
 
   useEffect(() => {
     saveData(data);
@@ -23,6 +32,8 @@ function App() {
     setActiveUser(null);
     setActivePage("dashboard");
   }
+
+// Työntekijän tekemä esteilmoitus tallennetaan odottamaan esihenkilön käsittelyä.
 
   function addException(shiftId, reason) {
     const newException = {
@@ -39,6 +50,10 @@ function App() {
       exceptions: [...previousData.exceptions, newException],
     }));
   }
+
+// Poikkeaman käsittely vapauttaa työvuoron uudelleen varattavaksi.
+// Ilmoituksen tehnyt työntekijä lisätään estolistalle,
+// jotta hän ei voi varata samaa vuoroa uudelleen.
 
 function handleException(exceptionId) {
   const selectedException = data.exceptions.find(
@@ -79,6 +94,9 @@ function handleException(exceptionId) {
   }));
 }
 
+// Tallennetaan työntekijän ilmoittamat toteutuneet työajat
+// ja merkitään työvuoro suoritetuksi.
+
 function completeShift(shiftId, completionData) {
     setData((previousData) => ({
       ...previousData,
@@ -94,6 +112,9 @@ function completeShift(shiftId, completionData) {
       ),
     }));
   }
+
+  // Ennen varausta tarkistetaan, että työvuoro on vapaa
+  // ja että työntekijä voi varata kyseisen vuoron. 
 
   function bookShift(shiftId) {
     const selectedShift = data.shifts.find(
@@ -115,6 +136,8 @@ function completeShift(shiftId, completionData) {
       window.alert("Et voi varata työvuoroa, jonka olet aiemmin peruuttanut.");
       return;
     }
+
+    // Estetään saman työntekijän päällekkäiset työvuorot samana päivänä.
 
     const hasOverlap = data.shifts.some((shift) => {
       if (
@@ -218,6 +241,8 @@ function EmployeeView({
   const [breakTaken, setBreakTaken] = useState(false);
   const [completionComment, setCompletionComment] = useState("");
 
+  // Tarkistetaan, että ilmoitukselle on annettu syy ennen sen lähettämistä.
+
   function submitException(event) {
     event.preventDefault();
 
@@ -232,6 +257,9 @@ function EmployeeView({
     setReason("");
     setMessage("Ilmoitus lähetetty esihenkilölle.");
   }
+
+// Lasketaan toteutunut työaika, huomioidaan ruokatauko
+// ja verrataan työaikaa suunniteltuun työaikaan.
 
 function submitCompletion(event) {
   event.preventDefault();
@@ -761,6 +789,9 @@ function submitCompletion(event) {
   );
 }
 
+// Esihenkilön näkymässä voi tarkastella työvuoroja,
+// työntekijöitä ja käsitellä työntekijöiden ilmoittamia poikkeamia.
+
 function ManagerView({
   user,
   employees,
@@ -985,6 +1016,8 @@ function ManagerView({
   );
 }
 
+// Yhteinen taulukko työvuorojen näyttämiseen esihenkilön eri näkymissä.
+
 function ShiftTable({ shifts, employees }) {
   return (
     <div className="table-container">
@@ -1095,6 +1128,9 @@ function getExceptionStatusLabel(status) {
 
   return statuses[status] || status;
 }
+
+// Muutetaan kellonajat minuuteiksi, jotta työvuoron kesto voidaan laskea.
+
 function getDurationMinutes(startTime, endTime) {
   const [startHours, startMinutes] = startTime.split(":").map(Number);
   const [endHours, endMinutes] = endTime.split(":").map(Number);
@@ -1110,12 +1146,16 @@ function getDurationMinutes(startTime, endTime) {
   return end - start;
 }
 
+// Muotoillaan minuuttimäärä luettavaan tunti- ja minuuttimuotoon.
+
 function formatMinutes(minutes) {
   const hours = Math.floor(Math.abs(minutes) / 60);
   const remainingMinutes = Math.abs(minutes) % 60;
 
   return `${hours} h ${remainingMinutes} min`;
 }
+
+// Näytetään toteutuneen ja suunnitellun työajan välinen erotus.
 
 function getDifferenceLabel(minutes) {
   if (minutes > 0) {
