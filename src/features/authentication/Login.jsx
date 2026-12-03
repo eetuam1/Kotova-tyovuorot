@@ -1,37 +1,28 @@
 /**
  * Kirjautumisnäkymä.
- * Käyttäjä syöttää tunnuksensa, joiden perusteella sovellus
- * tarkistaa käyttäjän ja ohjaa hänet oikeaan näkymään.
+ * Vastaa käyttäjän kirjautumistietojen vastaanottamisesta
+ * ja kirjautumisen onnistumisesta tai virheestä ilmoittamisesta.
  */
 
 import { useState } from "react";
+import { authenticateUser } from "./AuthUtils";
 
 function Login({ users, onLogin }) {
-  // Tallennetaan käyttäjän syöttämät kirjautumistiedot ja mahdollinen virheilmoitus.
     const [username, setUsername] = useState("");
     const [password, setPassword] = useState("");
     const [error, setError] = useState("");
 
-  // Käsitellään kirjautuminen ja tarkistetaan tunnusten oikeellisuus.
-  function handleSubmit(event) {
-    event.preventDefault();
+    function handleSubmit(event) {
+        event.preventDefault();
 
-    // Etsitään käyttäjä, jonka käyttäjätunnus ja salasana täsmäävät syötettyihin tietoihin.
-    const user = users.find(
-      (user) =>
-        user.username === username &&
-        user.password === password
-    );
+        const user = authenticateUser(users, username, password);
 
-    // Näytetään virheilmoitus, jos kirjautumistietoja ei löydy.
-    if (!user) {
-      setError("Virheellinen käyttäjätunnus tai salasana.");
-      return;
+        if (!user) {
+            setError("Virheellinen käyttäjätunnus tai salasana");
+            return;
+        }
+        onLogin(user);
     }
-
-    // Välitetään kirjautunut käyttäjä sovelluksen pääkomponentille.
-    onLogin(user);
-  }
 
   return (
     <div className="login-page">
@@ -45,30 +36,28 @@ function Login({ users, onLogin }) {
           <h1>Kotova</h1>
           <span>TYÖVUOROJÄRJESTELMÄ</span>
         </div>
-
         <p>Kirjaudu sisään jatkaaksesi.</p>
-
         <label>Käyttäjätunnus</label>
-
         <input
           type="text"
           value={username}
-          onChange={(event) => setUsername(event.target.value)}
+          onChange={(event) => {
+            setUsername(event.target.value);
+            setError("");
+          }}
           required
         />
-
         <label>Salasana</label>
-
         <input
           type="password"
           value={password}
-          onChange={(event) => setPassword(event.target.value)}
+          onChange={(event) => {
+            setPassword(event.target.value);
+            setError("");
+          }}
           required
         />
-
-        {/* Näytetään virheilmoitus, jos kirjautumistiedot ovat väärin. */}
         {error && <p className="login-error">{error}</p>}
-
         <button type="submit">Kirjaudu sisään</button>
       </form>
     </div>
